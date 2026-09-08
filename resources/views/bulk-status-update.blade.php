@@ -42,24 +42,53 @@
                     </div>
                 </div>
 
-                <!-- Steps -->
+                <!-- Snake / ZigZag Horizontal Flow Diagram -->
                 <div>
-                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">Langkah-Langkah Pembaruan Status (Step-by-Step Instructions)</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
-                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 1</span>
-                            <p class="font-semibold text-gray-800">Upload File Excel / CSV</p>
-                            <p class="text-gray-600 mt-0.5">Pilih file Excel master (misal: <code class="bg-white px-1 py-0.5 rounded border text-blue-700">Status sudah meter.xlsx</code>) dan tarik ke kotak di bawah.</p>
-                        </div>
-                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
-                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 2</span>
-                            <p class="font-semibold text-gray-800">Cek Pratinjau Pembaruan</p>
-                            <p class="text-gray-600 mt-0.5">Sistem secara otomatis membaca kolom IDPEL & KDAM, serta menampilkan berapa data yang akan diperbarui.</p>
-                        </div>
-                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
-                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 3</span>
-                            <p class="font-semibold text-gray-800">Klik 'Process Update'</p>
-                            <p class="text-gray-600 mt-0.5">Tekan tombol proses untuk memperbarui ribuan status KDAM sekaligus secara cepat dan aman.</p>
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-4">Alur Pembaruan Status (Step-by-Step Flow Diagram)</h4>
+                    
+                    <!-- Horizontal Snake Layout Container -->
+                    <div class="relative py-4">
+                        <!-- Connecting Line (Desktop) -->
+                        <div class="hidden md:block absolute top-1/2 left-12 right-12 h-1 bg-gradient-to-r from-blue-400 via-emerald-400 to-purple-400 -translate-y-1/2 z-0 rounded-full"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
+                            
+                            <!-- Step 1: Up -->
+                            <div class="flex flex-col items-center text-center transform md:-translate-y-2 transition-transform hover:-translate-y-3">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-sky-400 text-white font-black text-lg flex items-center justify-center shadow-lg shadow-blue-200 border-4 border-white mb-3">
+                                    01
+                                </div>
+                                <div class="bg-blue-50/90 border border-blue-200 rounded-xl p-3.5 w-full shadow-sm">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-500 text-white px-2 py-0.5 rounded-full inline-block mb-1.5">Langkah 1</span>
+                                    <h5 class="text-xs font-bold text-blue-900">Upload File Excel / CSV</h5>
+                                    <p class="text-[11px] text-blue-700 mt-1 leading-snug">Tarik file Excel PLN Anda (misal: <code class="bg-white px-1 py-0.5 rounded border border-blue-200 text-blue-800">Status sudah meter.xlsx</code>) ke area upload.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Down -->
+                            <div class="flex flex-col items-center text-center transform md:translate-y-2 transition-transform hover:translate-y-1">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white font-black text-lg flex items-center justify-center shadow-lg shadow-emerald-200 border-4 border-white mb-3">
+                                    02
+                                </div>
+                                <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-3.5 w-full shadow-sm">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-500 text-white px-2 py-0.5 rounded-full inline-block mb-1.5">Langkah 2</span>
+                                    <h5 class="text-xs font-bold text-emerald-900">Cek Pratinjau Pembaruan</h5>
+                                    <p class="text-[11px] text-emerald-700 mt-1 leading-snug">Sistem otomatis membaca kolom IDPEL & KDAM serta menghitung total data yang akan diupdate.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Up -->
+                            <div class="flex flex-col items-center text-center transform md:-translate-y-2 transition-transform hover:-translate-y-3">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-400 text-white font-black text-lg flex items-center justify-center shadow-lg shadow-purple-200 border-4 border-white mb-3">
+                                    03
+                                </div>
+                                <div class="bg-purple-50/90 border border-purple-200 rounded-xl p-3.5 w-full shadow-sm">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-500 text-white px-2 py-0.5 rounded-full inline-block mb-1.5">Langkah 3</span>
+                                    <h5 class="text-xs font-bold text-purple-900">Klik 'Process Update'</h5>
+                                    <p class="text-[11px] text-purple-700 mt-1 leading-snug">Tekan tombol proses untuk memperbarui ribuan status KDAM sekaligus secara cepat dan aman.</p>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
