@@ -1,6 +1,6 @@
 FROM php:8.3-cli
 
-# Force rebuild: 2026-02-04T16:10
+# Force rebuild: 2026-09-08T11:45
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
@@ -29,6 +29,15 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     bcmath \
     gd \
     zip
+
+# PHP configuration for file uploads & performance
+RUN echo 'upload_max_filesize = 256M\n\
+post_max_size = 300M\n\
+max_execution_time = 1800\n\
+max_input_time = 600\n\
+memory_limit = 1G\n\
+max_file_uploads = 100\n\
+max_input_vars = 10000' > /usr/local/etc/php/conf.d/custom.ini
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
