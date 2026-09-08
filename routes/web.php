@@ -47,12 +47,7 @@ Route::middleware('auth')->group(function () {
     // User Management (Super Admin only)
     Route::resource('users', UserController::class)
         ->except(['show', 'create', 'edit'])
-        ->middleware(function ($request, $next) {
-            if (!$request->user() || !$request->user()->isSuperAdmin()) {
-                abort(403, 'Unauthorized action. Only Super Admin can manage users.');
-            }
-            return $next($request);
-        });
+        ->middleware(\App\Http\Middleware\EnsureSuperAdmin::class);
 
     // Profile Settings
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'index'])->name('profile');
