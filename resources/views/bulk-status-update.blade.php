@@ -19,53 +19,86 @@
         </div>
 
         <!-- Guide / Instructions -->
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-5">
-            <h3 class="font-semibold text-blue-800 mb-3 text-sm flex items-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                How to Use
-            </h3>
-            <div class="space-y-3 text-sm text-blue-900">
-                <div>
-                    <p class="font-medium mb-1">Requirements:</p>
-                    <ul class="list-disc list-inside space-y-1 text-blue-800 ml-2">
-                        <li>File format: <strong>CSV</strong> or <strong>Excel (.xlsx)</strong></li>
-                        <li>File must contain a column named <strong>IDPEL</strong> and a column named <strong>KDAM</strong></li>
-                        <li>KDAM values should be <strong>M</strong> (Meterisasi) or <strong>A</strong> (Abodemen)</li>
-                        <li>Other columns in the file will be automatically ignored</li>
-                    </ul>
+        <div class="bg-white rounded-xl shadow-sm border border-blue-200 overflow-hidden">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-[#29AAE1] to-[#1E8CC0] px-5 py-3 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Panduan Update Status Kolektif (Bulk Status Update Guide)</span>
                 </div>
+                <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full text-white font-medium">Support File Excel & CSV</span>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <!-- Info Banner untuk Petugas PLN -->
+                <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs flex items-start gap-3">
+                    <div class="p-1 bg-emerald-500 text-white rounded font-bold text-[10px] uppercase shrink-0 mt-0.5">Info Penting</div>
+                    <div>
+                        <p class="font-bold text-emerald-900">Bisa Langsung Upload File Excel (.xlsx / .xls) dari Laptop/PC!</p>
+                        <p class="text-emerald-800 mt-0.5">Petugas PLN tidak perlu lagi mencari IDPEL atau mengupdate status satu per satu secara manual. Cukup pilih/tarik file Excel PLN Anda ke area upload di bawah ini.</p>
+                    </div>
+                </div>
+
+                <!-- Steps -->
                 <div>
-                    <p class="font-medium mb-2">Example file format:</p>
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">Langkah-Langkah Pembaruan Status (Step-by-Step Instructions)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 1</span>
+                            <p class="font-semibold text-gray-800">Upload File Excel / CSV</p>
+                            <p class="text-gray-600 mt-0.5">Pilih file Excel master (misal: <code class="bg-white px-1 py-0.5 rounded border text-blue-700">Status sudah meter.xlsx</code>) dan tarik ke kotak di bawah.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 2</span>
+                            <p class="font-semibold text-gray-800">Cek Pratinjau Pembaruan</p>
+                            <p class="text-gray-600 mt-0.5">Sistem secara otomatis membaca kolom IDPEL & KDAM, serta menampilkan berapa data yang akan diperbarui.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 3</span>
+                            <p class="font-semibold text-gray-800">Klik 'Process Update'</p>
+                            <p class="text-gray-600 mt-0.5">Tekan tombol proses untuk memperbarui ribuan status KDAM sekaligus secara cepat dan aman.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirements & Table Example -->
+                <div>
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-2">Ketentuan Format File Excel / CSV</h4>
+                    <ul class="list-disc list-inside text-xs text-gray-700 space-y-1 mb-3">
+                        <li>File wajib memiliki kolom bernama <strong class="text-blue-700">IDPEL</strong> dan kolom bernama <strong class="text-blue-700">KDAM</strong> (atau Status).</li>
+                        <li>Nilai KDAM berisi huruf <strong class="text-emerald-700">M</strong> (Meterisasi) atau <strong class="text-amber-700">A</strong> (Abonemen).</li>
+                        <li>Kolom lain seperti Nama, Alamat, Gardu, dll. akan diabaikan secara aman oleh sistem.</li>
+                    </ul>
+
                     <div class="overflow-x-auto">
-                        <table class="text-xs border border-blue-300 rounded">
+                        <table class="text-xs border border-gray-200 rounded-lg w-full">
                             <thead>
-                                <tr class="bg-blue-100">
-                                    <th class="px-4 py-1.5 border-r border-blue-300 text-left">IDPEL</th>
-                                    <th class="px-4 py-1.5 border-r border-blue-300 text-left">NAMA</th>
-                                    <th class="px-4 py-1.5 border-r border-blue-300 text-left">KDAM</th>
-                                    <th class="px-4 py-1.5 text-left text-blue-400">... (ignored)</th>
+                                <tr class="bg-gray-100 text-gray-700 font-bold">
+                                    <th class="px-4 py-2 border-r border-gray-200 text-left bg-blue-50 text-blue-800">IDPEL (Wajib)</th>
+                                    <th class="px-4 py-2 border-r border-gray-200 text-left bg-blue-50 text-blue-800">KDAM (Wajib)</th>
+                                    <th class="px-4 py-2 border-r border-gray-200 text-left text-gray-400">NAMA (Opsional)</th>
+                                    <th class="px-4 py-2 text-left text-gray-400">KETERANGAN LAIN (Diabaikan)</th>
                                 </tr>
                             </thead>
-                            <tbody class="bg-white">
+                            <tbody class="divide-y divide-gray-200 bg-white">
                                 <tr>
-                                    <td class="px-4 py-1.5 border-r border-blue-200 font-mono">533512496332</td>
-                                    <td class="px-4 py-1.5 border-r border-blue-200 text-blue-400">PJU CIHOE 1</td>
-                                    <td class="px-4 py-1.5 border-r border-blue-200 font-bold">M</td>
-                                    <td class="px-4 py-1.5 text-blue-300">...</td>
+                                    <td class="px-4 py-2 border-r border-gray-200 font-mono font-bold text-blue-700">533512496332</td>
+                                    <td class="px-4 py-2 border-r border-gray-200 font-bold text-emerald-600">M</td>
+                                    <td class="px-4 py-2 border-r border-gray-200 text-gray-500">PJU CIHOE 1</td>
+                                    <td class="px-4 py-2 text-gray-400">... (Aman Diabaikan)</td>
                                 </tr>
                                 <tr>
-                                    <td class="px-4 py-1.5 border-r border-blue-200 font-mono">533512285169</td>
-                                    <td class="px-4 py-1.5 border-r border-blue-200 text-blue-400">PJU CIGOBANG</td>
-                                    <td class="px-4 py-1.5 border-r border-blue-200 font-bold">A</td>
-                                    <td class="px-4 py-1.5 text-blue-300">...</td>
+                                    <td class="px-4 py-2 border-r border-gray-200 font-mono font-bold text-blue-700">533512285169</td>
+                                    <td class="px-4 py-2 border-r border-gray-200 font-bold text-amber-600">A</td>
+                                    <td class="px-4 py-2 border-r border-gray-200 text-gray-500">PJU CIGOBANG</td>
+                                    <td class="px-4 py-2 text-gray-400">... (Aman Diabaikan)</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                    <p class="text-xs text-blue-600 mt-2">Only the <strong>IDPEL</strong> and <strong>KDAM</strong> columns are required. All other columns are optional and will be ignored.</p>
                 </div>
             </div>
         </div>

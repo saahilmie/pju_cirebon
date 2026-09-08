@@ -41,21 +41,103 @@
             </div>
         </div>
 
-        <!-- Filename Format Guide -->
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <h3 class="font-semibold text-blue-800 mb-2 text-sm">Supported Filename Formats:</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                <div class="bg-white p-2 rounded">
-                    <code class="text-blue-600">533113714188.jpg</code>
-                    <p class="text-gray-600 mt-1">IDPEL Main (attach)</p>
+        <!-- Enhanced Instruction & Filename Guide -->
+        <div class="bg-white rounded-xl shadow-sm border border-blue-200 overflow-hidden">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-[#29AAE1] to-[#1E8CC0] px-5 py-3 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Panduan Penamaan File Foto (Bulk Photo Upload Guide)</span>
                 </div>
-                <div class="bg-white p-2 rounded">
-                    <code class="text-amber-600">533113714188(2).jpg</code>
-                    <p class="text-gray-600 mt-1">Branch #2 (auto-duplicate)</p>
+                <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full text-white font-medium">Petunjuk Resmi / Official Instructions</span>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <!-- Step by Step -->
+                <div>
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">Langkah-Langkah Upload (Step-by-Step Instructions)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 1</span>
+                            <p class="font-semibold text-gray-800">Ubah Nama File Foto</p>
+                            <p class="text-gray-600 mt-0.5">Beri nama foto sesuai nomor IDPEL (12 digit angka) sebelum diunggah.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 2</span>
+                            <p class="font-semibold text-gray-800">Upload Banyak Foto</p>
+                            <p class="text-gray-600 mt-0.5">Tarik (drag & drop) atau pilih banyak file foto sekaligus ke area upload.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 3</span>
+                            <p class="font-semibold text-gray-800">Cek Hasil Pencocokan</p>
+                            <p class="text-gray-600 mt-0.5">Sistem akan secara otomatis mencocokkan IDPEL foto dengan database PJU.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <span class="inline-block px-2 py-0.5 bg-[#29AAE1] text-white font-bold rounded mb-1.5">Langkah 4</span>
+                            <p class="font-semibold text-gray-800">Klik Simpan Data</p>
+                            <p class="text-gray-600 mt-0.5">Tekan tombol "Process All" / "Proses Semua" untuk menyimpan foto ke sistem.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-white p-2 rounded">
-                    <code class="text-green-600">533113714188_-6.767,108.556.jpg</code>
-                    <p class="text-gray-600 mt-1">With coordinates</p>
+
+                <!-- Color-Coded Examples -->
+                <div>
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">Contoh Format Penamaan File Foto (Supported Filename Formats)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        
+                        <!-- Format 1: IDPEL Main -->
+                        <div class="p-3 bg-blue-50/70 border-l-4 border-blue-500 rounded-r-lg">
+                            <span class="px-2 py-0.5 bg-blue-500 text-white font-bold rounded text-[10px]">Format 1: Foto Utama</span>
+                            <div class="mt-2 font-mono font-bold text-blue-700 bg-white p-1.5 rounded border border-blue-200 text-center">
+                                533113714188.jpg
+                            </div>
+                            <p class="text-gray-700 font-medium mt-2">Untuk foto utama IDPEL.</p>
+                            <p class="text-gray-500 text-[11px] mt-0.5">Sistem akan langsung menghubungkan foto ke IDPEL 533113714188.</p>
+                        </div>
+
+                        <!-- Format 2: Branch sequence -->
+                        <div class="p-3 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-lg">
+                            <span class="px-2 py-0.5 bg-amber-500 text-white font-bold rounded text-[10px]">Format 2: Tiang Cabang</span>
+                            <div class="mt-2 font-mono font-bold text-amber-700 bg-white p-1.5 rounded border border-amber-200 text-center">
+                                533113714188(1).jpg
+                            </div>
+                            <p class="text-gray-700 font-medium mt-2">Untuk tiang cabang ke-1, ke-2, dst.</p>
+                            <p class="text-gray-500 text-[11px] mt-0.5">Gunakan tanda kurung (1), (2) untuk membedakan tiang dalam 1 IDPEL.</p>
+                        </div>
+
+                        <!-- Format 3: With Coordinates -->
+                        <div class="p-3 bg-emerald-50/70 border-l-4 border-emerald-500 rounded-r-lg">
+                            <span class="px-2 py-0.5 bg-emerald-500 text-white font-bold rounded text-[10px]">Format 3: Foto + Koordinat</span>
+                            <div class="mt-2 font-mono font-bold text-emerald-700 bg-white p-1.5 rounded border border-emerald-200 text-center">
+                                533113714188_-6.767,108.556.jpg
+                            </div>
+                            <p class="text-gray-700 font-medium mt-2">Update foto & posisi titik peta.</p>
+                            <p class="text-gray-500 text-[11px] mt-0.5">Menambahkan koordinat Latitude & Longitude setelah garis bawah _.</p>
+                        </div>
+
+                        <!-- Format 4: Branch + Coordinates -->
+                        <div class="p-3 bg-purple-50/70 border-l-4 border-purple-500 rounded-r-lg">
+                            <span class="px-2 py-0.5 bg-purple-500 text-white font-bold rounded text-[10px]">Format 4: Cabang + Koordinat</span>
+                            <div class="mt-2 font-mono font-bold text-purple-700 bg-white p-1.5 rounded border border-purple-200 text-center">
+                                533113714188(1)_-6.767,108.556.jpg
+                            </div>
+                            <p class="text-gray-700 font-medium mt-2">Tiang cabang presisi koordinat.</p>
+                            <p class="text-gray-500 text-[11px] mt-0.5">Kombinasi nomor urut cabang dan lokasi titik peta presisi.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Disclaimers & Notes -->
+                <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-xs">
+                    <p class="font-bold text-amber-900 mb-1">Catatan Penting / Important Notes:</p>
+                    <ul class="list-disc list-inside space-y-1 text-amber-800">
+                        <li>Jangan gunakan spasi pada nama file foto (gunakan garis bawah _ jika ingin menambah keterangan).</li>
+                        <li>Format file foto yang didukung: <strong>JPG, JPEG, PNG</strong> (Ukuran maksimum: 20MB per file foto).</li>
+                        <li>Anda dapat mengunggah puluhan hingga ratusan foto sekaligus dalam satu kali proses upload.</li>
+                    </ul>
                 </div>
             </div>
         </div>

@@ -410,32 +410,48 @@ class PjuReportController extends Controller
     {
         if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
-
         set_time_limit(600); // 10 minutes for large files
 
         $request->validate([
-            'file' => 'required|file|mimes:csv,txt|max:102400', // 100MB max
+            'file' => 'required|file|max:102400', // 100MB max, accepts .csv, .txt, .xlsx, .xls
         ]);
 
         $file = $request->file('file');
-        $handle = fopen($file->getPathname(), 'r');
+        $ext = strtolower($file->getClientOriginalExtension());
 
-        // Read first line to detect delimiter
-        $firstLine = fgets($handle);
-        rewind($handle);
-
-        // Detect delimiter - check for semicolon or comma
-        $delimiter = strpos($firstLine, ';') !== false ? ';' : ',';
-
-        // Get headers from first row
-        $headers = fgetcsv($handle, 0, $delimiter);
-        if (!$headers) {
-            return response()->json(['success' => false, 'error' => 'Could not read CSV headers']);
+        if (!in_array($ext, ['csv', 'txt', 'xlsx', 'xls'])) {
+            return response()->json(['success' => false, 'error' => 'Format file tidak didukung. Harap unggah file CSV atau Excel (.xlsx, .xls)']);
         }
 
+        $rows = [];
+        if (in_array($ext, ['xlsx', 'xls'])) {
+            try {
+                $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getPathname());
+                $sheet = $spreadsheet->getActiveSheet();
+                $rows = $sheet->toArray();
+            } catch (\Exception $e) {
+                return response()->json(['success' => false, 'error' => 'Gagal membaca file Excel: ' . $e->getMessage()]);
+            }
+        } else {
+            $handle = fopen($file->getPathname(), 'r');
+            $firstLine = fgets($handle);
+            rewind($handle);
+            $delimiter = strpos($firstLine, ';') !== false ? ';' : ',';
+
+            while (($r = fgetcsv($handle, 0, $delimiter)) !== false) {
+                $rows[] = $r;
+            }
+            fclose($handle);
+        }
+
+        if (empty($rows) || count($rows) < 2) {
+            return response()->json(['success' => false, 'error' => 'File kosong atau tidak memiliki data']);
+        }
+
+        $headers = array_shift($rows);
         $originalHeaders = $headers; // Keep original for reporting
         $headers = array_map(function ($h) {
-            return strtolower(trim(str_replace(['"', ' '], ['', '_'], $h)));
+            return strtolower(trim(str_replace(['"', ' '], ['', '_'], $h ?? '')));
         }, $headers);
 
         // Define column mappings (flexible names -> database field)
@@ -490,7 +506,7 @@ class PjuReportController extends Controller
         $batchData = [];
         $batchSize = 500;
 
-        while (($row = fgetcsv($handle, 0, $delimiter)) !== false) {
+        foreach ($rows as $row) {
             $processed++;
 
             // Handle column count mismatch

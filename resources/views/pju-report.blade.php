@@ -1274,15 +1274,9 @@
                     showToast(message, type = 'success') { this.toast = { show: true, message, type }; setTimeout(() => this.toast.show = false, 3000); },
 
                     // Import CSV/Excel
-                    async handleImport(event, format) {
+                    async handleImport(event) {
                         const file = event.target.files[0];
                         if (!file) return;
-
-                        if (format !== 'csv') {
-                            this.showToast('Please use CSV format for import.', 'error');
-                            event.target.value = '';
-                            return;
-                        }
 
                         this.isImporting = true;
                         this.importStatus = `Uploading ${file.name}...`;
