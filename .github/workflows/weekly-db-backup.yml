@@ -1,0 +1,107 @@
+name: Weekly PostgreSQL Backup
+
+on:
+  schedule:
+    # Setiap Minggu 20:00 UTC (Senin 03:00 WIB)
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Backup Railway Postgres (Encrypted)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Validate required secrets
+        env:
+          DATABASE_PUBLIC_URL: ${{ secrets.DATABASE_PUBLIC_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          if [ -z "$DATABASE_PUBLIC_URL" ]; then
+            echo "::error::Secret DATABASE_PUBLIC_URL belum diisi di GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          if [ -z "$BACKUP_ENCRYPTION_KEY" ]; then
+            echo "::error::Secret BACKUP_ENCRYPTION_KEY belum diisi di GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Install PostgreSQL 17 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq curl ca-certificates gnupg lsb-release
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+          pg_dump --version
+
+      - name: Dump and encrypt database
+        id: dump
+        env:
+          DATABASE_PUBLIC_URL: ${{ secrets.DATABASE_PUBLIC_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          PGSSLMODE: prefer
+        run: |
+          DATE=$(date -u +"%Y-%m-%d_%H%MUTC")
+          RAW_FILE="pju_cirebon_${DATE}.dump"
+          ENC_FILE="${RAW_FILE}.enc"
+
+          echo "date=${DATE}" >> "$GITHUB_OUTPUT"
+          echo "enc_file=${ENC_FILE}" >> "$GITHUB_OUTPUT"
+
+          pg_dump "$DATABASE_PUBLIC_URL" \
+            --format=custom \
+            --compress=6 \
+            --no-owner \
+            --no-acl \
+            --file="$RAW_FILE"
+
+          RAW_SIZE=$(stat -c%s "$RAW_FILE")
+          if [ "$RAW_SIZE" -lt 1024 ]; then
+            echo "::error::Dump file terlalu kecil (${RAW_SIZE} bytes), kemungkinan gagal."
+            rm -f "$RAW_FILE"
+            exit 1
+          fi
+
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt \
+            -in "$RAW_FILE" \
+            -out "$ENC_FILE" \
+            -pass env:BACKUP_ENCRYPTION_KEY
+
+          rm -f "$RAW_FILE"
+
+          ENC_SIZE_HUMAN=$(du -h "$ENC_FILE" | cut -f1)
+          echo "enc_size=${ENC_SIZE_HUMAN}" >> "$GITHUB_OUTPUT"
+          echo "Backup terenkripsi selesai: ${ENC_FILE} (${ENC_SIZE_HUMAN})"
+
+      - name: Upload encrypted backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgres-backup-${{ steps.dump.outputs.date }}
+          path: ${{ steps.dump.outputs.enc_file }}
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Write job summary
+        run: |
+          {
+            echo "### Weekly PostgreSQL Backup Selesai"
+            echo ""
+            echo "- **File:** \`${{ steps.dump.outputs.enc_file }}\`"
+            echo "- **Ukuran (terenkripsi):** ${{ steps.dump.outputs.enc_size }}"
+            echo "- **Retensi Artifact:** 90 hari"
+            echo ""
+            echo "#### Cara Decrypt & Restore (jika dibutuhkan):"
+            echo '```bash'
+            echo "openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -in ${{ steps.dump.outputs.enc_file }} -out backup.dump"
+            echo 'pg_restore --clean --if-exists --no-owner --no-acl -d "$DATABASE_PUBLIC_URL" backup.dump'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
