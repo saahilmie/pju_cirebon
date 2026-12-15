@@ -1114,8 +1114,8 @@
                                 else if (count >= 100) size = 44;
                                 else if (count >= 20) size = 38;
 
-                                // Default (no status filter): Orange; with Status filter: match SIPJU status color
-                                let themeClass = 'sipju-cluster-orange';
+                                // Default (no status filter): SIPJU Blue; with Status filter: match SIPJU status color
+                                let themeClass = 'sipju-cluster-blue';
                                 if (self.filterStatusAPI === 'M') themeClass = 'sipju-cluster-green';
                                 else if (self.filterStatusAPI === 'A') themeClass = 'sipju-cluster-yellow';
                                 else if (self.filterStatusAPI === 'unclear') themeClass = 'sipju-cluster-red';
@@ -1202,15 +1202,15 @@
                             _sipjuMap.kecGeo = kecGeo;
                             this.wilayahIndex = idxData;
 
-                            // Outer Kabupaten/Kota borders (thick GIS dashed line like SIMANTAB)
+                            // Outer Kabupaten/Kota borders (crisp deep PLN blue dashed line)
                             _sipjuMap.kabLayer = L.geoJSON(kabGeo, {
                                 pane: 'kabBorderPane',
                                 interactive: false,
                                 style: {
-                                    color: '#1F2937',
-                                    weight: 2.2,
+                                    color: '#0369A1',
+                                    weight: 2.3,
                                     dashArray: '8, 4, 2, 4',
-                                    fillColor: '#F8FAFC',
+                                    fillColor: '#E0F2FE',
                                     fillOpacity: 0.14,
                                 },
                             }).addTo(_sipjuMap.map);
@@ -1220,16 +1220,16 @@
                                 _sipjuMap.map.fitBounds(_sipjuMap.fullBounds, { padding: [24, 24] });
                             }
 
-                            // Kecamatan polygons with SIPJU light-blue (#29AAE1) hover highlight + PJU count tooltip
+                            // Kecamatan polygons with SIPJU blue borders & hover highlight
                             const self = this;
                             _sipjuMap.kecLayer = L.geoJSON(kecGeo, {
                                 pane: 'boundariesPane',
                                 style: {
-                                    color: '#4B5563',
-                                    weight: 1.0,
+                                    color: '#1E8CC0',
+                                    weight: 1.05,
                                     dashArray: '4, 4',
                                     fillColor: '#FFFFFF',
-                                    fillOpacity: 0.05,
+                                    fillOpacity: 0.04,
                                 },
                                 onEachFeature(feature, layer) {
                                     const p = feature.properties;
@@ -1326,7 +1326,7 @@
                                 _sipjuMap.desaLayers[slug] = L.geoJSON(gj, {
                                     pane: 'desaPane',
                                     style: {
-                                        color: '#6B7280',
+                                        color: '#29AAE1',
                                         weight: 0.85,
                                         dashArray: '2, 3',
                                         fillColor: '#FFFFFF',
@@ -2275,10 +2275,10 @@
                 font-variant-numeric: tabular-nums;
             }
 
-            /* Default (no filter): Orange */
-            .sipju-cluster-orange {
-                --cluster-bg: rgba(249, 115, 22, 0.92);
-                --cluster-halo: rgba(249, 115, 22, 0.34);
+            /* Default (no filter): SIPJU Blue (#29AAE1) */
+            .sipju-cluster-blue {
+                --cluster-bg: rgba(41, 170, 225, 0.92);
+                --cluster-halo: rgba(41, 170, 225, 0.34);
                 --cluster-text: #ffffff;
             }
 
