@@ -30,10 +30,10 @@
 
             <!-- Top Floating Filter Bar (Clean GIS Toolbar) -->
             <div class="no-print absolute top-3 left-14 right-14 z-[1000] pointer-events-none flex justify-center">
-                <div class="pointer-events-auto bg-white/95 backdrop-blur-sm border border-gray-200/90 rounded-xl shadow-md px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 max-w-full">
+                <div class="pointer-events-auto bg-white/95 backdrop-blur-sm border border-gray-200/90 rounded-[4px] shadow-md px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 max-w-full">
 
                     <!-- Search by IDPEL -->
-                    <div class="flex items-center bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 w-48 focus-within:border-[#29AAE1] focus-within:bg-white transition-colors">
+                    <div class="flex items-center bg-gray-50 border border-gray-200 rounded-[4px] px-2.5 py-1.5 w-48 focus-within:border-[#29AAE1] focus-within:bg-white transition-colors">
                         <input type="text" placeholder="Cari IDPEL..." x-model="searchQuery"
                             @keyup.enter="searchIdpel()"
                             class="flex-1 min-w-0 bg-transparent outline-none text-xs text-gray-700 placeholder-gray-400">
@@ -56,7 +56,7 @@
                     <!-- Filter: Regional (5 Wilayah) -->
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" type="button"
-                            class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                            class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                             :class="filterRegionAPI ? 'bg-[#29AAE1]/10 border-[#29AAE1] text-[#1E8CC0]' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'">
                             <span class="truncate max-w-[105px]" x-text="selectedRegion || 'Regional'"></span>
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +64,7 @@
                             </svg>
                         </button>
                         <div x-show="open" x-cloak @click.away="open = false" x-transition
-                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-lg shadow-xl py-1.5 w-52 z-[1100]">
+                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl py-1.5 w-52 z-[1100]">
                             <button @click="filterByRegion(null); open = false" type="button"
                                 class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-50 text-left text-xs font-medium text-gray-700">
                                 <span>Semua Regional (5 Wilayah)</span>
@@ -88,7 +88,7 @@
                     <!-- Filter: Kecamatan -->
                     <div class="relative" x-data="{ open: false, q: '' }">
                         <button @click="open = !open; if(open) $nextTick(() => $refs.kecInput?.focus())" type="button"
-                            class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                            class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                             :class="selectedKecamatan ? 'bg-[#29AAE1]/10 border-[#29AAE1] text-[#1E8CC0]' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'">
                             <span class="truncate max-w-[105px]" x-text="selectedKecamatan || 'Kecamatan'"></span>
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,9 +96,9 @@
                             </svg>
                         </button>
                         <div x-show="open" x-cloak @click.away="open = false" x-transition
-                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-lg shadow-xl p-1.5 w-60 z-[1100]">
+                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl p-1.5 w-60 z-[1100]">
                             <input x-ref="kecInput" type="text" x-model="q" placeholder="Cari kecamatan..."
-                                class="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md outline-none focus:border-[#29AAE1] mb-1">
+                                class="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-[4px] outline-none focus:border-[#29AAE1] mb-1">
                             <div class="max-h-56 overflow-y-auto">
                                 <button @click="filterByKecamatan(null, null); q=''; open = false" type="button"
                                     class="w-full text-left px-2.5 py-1.5 text-xs text-gray-600 hover:bg-gray-50 rounded">
@@ -124,7 +124,7 @@
                     <div class="relative" x-data="{ open: false, q: '' }">
                         <button @click="if(selectedKecamatan) { open = !open; if(open) $nextTick(() => $refs.desaInput?.focus()) }"
                             type="button" :disabled="!selectedKecamatan"
-                            class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                            class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                             :class="!selectedKecamatan
                                 ? 'bg-gray-50 border-gray-200 text-gray-400 cursor-not-allowed'
                                 : (selectedDesa ? 'bg-[#29AAE1]/10 border-[#29AAE1] text-[#1E8CC0]' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50')">
@@ -134,9 +134,9 @@
                             </svg>
                         </button>
                         <div x-show="open" x-cloak @click.away="open = false" x-transition
-                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-lg shadow-xl p-1.5 w-60 z-[1100]">
+                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl p-1.5 w-60 z-[1100]">
                             <input x-ref="desaInput" type="text" x-model="q" placeholder="Cari desa/kelurahan..."
-                                class="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md outline-none focus:border-[#29AAE1] mb-1">
+                                class="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-[4px] outline-none focus:border-[#29AAE1] mb-1">
                             <div class="max-h-56 overflow-y-auto">
                                 <button @click="filterByDesa(null); q=''; open = false" type="button"
                                     class="w-full text-left px-2.5 py-1.5 text-xs text-gray-600 hover:bg-gray-50 rounded">
@@ -160,7 +160,7 @@
                     <!-- Filter: Status -->
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" type="button"
-                            class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                            class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                             :class="filterStatusAPI ? 'bg-[#29AAE1]/10 border-[#29AAE1] text-[#1E8CC0]' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'">
                             <span x-show="filterStatusAPI === 'M'" class="w-2.5 h-2.5 rounded-full bg-[#17C353]"></span>
                             <span x-show="filterStatusAPI === 'A'" class="w-2.5 h-2.5 rounded-full bg-[#FBED21] border border-yellow-500"></span>
@@ -171,7 +171,7 @@
                             </svg>
                         </button>
                         <div x-show="open" x-cloak @click.away="open = false" x-transition
-                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-lg shadow-xl py-1.5 w-44 z-[1100]">
+                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl py-1.5 w-44 z-[1100]">
                             <button @click="filterByStatus(null); open = false" type="button"
                                 class="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 text-left text-xs text-gray-700">
                                 All Status
@@ -194,7 +194,7 @@
                     <!-- Filter: Daya -->
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" type="button"
-                            class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                            class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                             :class="filterDayaAPI ? 'bg-[#29AAE1]/10 border-[#29AAE1] text-[#1E8CC0]' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'">
                             <span x-text="selectedDaya ? selectedDaya + ' VA' : 'Daya'"></span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -202,7 +202,7 @@
                             </svg>
                         </button>
                         <div x-show="open" x-cloak @click.away="open = false" x-transition
-                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-lg shadow-xl py-1.5 w-48 z-[1100]">
+                            class="absolute left-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl py-1.5 w-48 z-[1100]">
                             <button @click="filterByDaya(null); open = false" type="button"
                                 class="w-full flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 text-left text-xs text-gray-700">
                                 All Daya
@@ -220,7 +220,7 @@
 
                     <!-- Photo Filter Toggle -->
                     <button @click="togglePhotoFilter()" type="button"
-                        class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                        class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                         :class="showOnlyWithPhoto ? 'bg-[#29AAE1] border-[#29AAE1] text-white' : 'bg-white border-green-500 text-green-600 hover:bg-green-50'">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -232,7 +232,7 @@
                     <!-- Verification Pins Filter Dropdown -->
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" type="button"
-                            class="border rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
+                            class="border rounded-[4px] px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-medium transition-colors"
                             :class="showPinsOnly
                                 ? 'bg-[#29AAE1] border-[#29AAE1] text-white'
                                 : (verificationPins.length > 0 ? 'bg-[#29AAE1]/10 border-[#29AAE1] text-[#1E8CC0]' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50')">
@@ -243,20 +243,20 @@
                                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                             <span>Pin</span>
-                            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold"
+                            <span class="px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold"
                                 :class="showPinsOnly ? 'bg-white text-[#29AAE1]' : 'bg-[#29AAE1] text-white'"
                                 x-text="verificationPins.length"></span>
                         </button>
 
                         <div x-show="open" x-cloak @click.away="open = false" x-transition
-                            class="absolute right-0 top-full mt-1.5 bg-white border border-gray-200 rounded-xl shadow-xl p-3 w-80 z-[1100]">
+                            class="absolute right-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl p-3 w-80 z-[1100]">
                             <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-100">
                                 <div>
                                     <h4 class="text-xs font-bold text-gray-800">Daftar Pin Verifikasi</h4>
                                     <p class="text-[11px] text-gray-500">Tersimpan di browser perangkat ini</p>
                                 </div>
                                 <button @click="togglePinsOnly()" type="button"
-                                    class="px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors"
+                                    class="px-2 py-1 rounded-[4px] text-[11px] font-semibold border transition-colors"
                                     :class="showPinsOnly ? 'bg-[#29AAE1] text-white border-[#29AAE1]' : 'bg-white text-[#1E8CC0] border-[#29AAE1] hover:bg-[#29AAE1]/10'">
                                     <span x-text="showPinsOnly ? 'Mode Pin Saja: ON' : 'Tampilkan Pin Saja'"></span>
                                 </button>
@@ -271,7 +271,7 @@
 
                             <div class="max-h-64 overflow-y-auto space-y-2" x-show="verificationPins.length > 0">
                                 <template x-for="pin in verificationPins" :key="pin.id">
-                                    <div class="p-2 rounded-lg border border-gray-200 hover:border-[#29AAE1] bg-gray-50/70 transition-colors">
+                                    <div class="p-2 rounded-[4px] border border-gray-200 hover:border-[#29AAE1] bg-gray-50/70 transition-colors">
                                         <div class="flex items-start justify-between gap-2">
                                             <div class="min-w-0 flex-1">
                                                 <div class="flex items-center gap-1.5 mb-0.5">
@@ -324,7 +324,7 @@
 
             <!-- Left Vertical GIS Control Toolbar (SIMANTAB-inspired, crisp white + SIPJU blue) -->
             <div class="no-print absolute top-3 left-3 z-[1000] flex flex-col gap-1.5">
-                <div class="bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden flex flex-col divide-y divide-gray-200">
+                <div class="bg-white border border-gray-200 rounded-[4px] shadow-md overflow-hidden flex flex-col divide-y divide-gray-200">
                     <button @click="zoomIn()" type="button" title="Perbesar (Zoom In)"
                         class="w-9 h-9 flex items-center justify-center text-gray-700 hover:bg-[#29AAE1]/10 hover:text-[#29AAE1] transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -346,7 +346,7 @@
                     </button>
                 </div>
 
-                <div class="bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden flex flex-col divide-y divide-gray-200">
+                <div class="bg-white border border-gray-200 rounded-[4px] shadow-md overflow-hidden flex flex-col divide-y divide-gray-200">
                     <button @click="toggleFullscreen()" type="button"
                         :title="isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh (Fullscreen)'"
                         class="w-9 h-9 flex items-center justify-center transition-colors"
@@ -395,30 +395,30 @@
             <!-- Top-Right Basemap & Layer Switcher -->
             <div class="no-print absolute top-3 right-3 z-[1000]" x-data="{ open: false }">
                 <button @click="open = !open" type="button" title="Ganti Basemap & Layer Peta"
-                    class="w-9 h-9 bg-[#29AAE1] hover:bg-[#1E8CC0] text-white rounded-lg shadow-md flex items-center justify-center transition-colors">
+                    class="w-9 h-9 bg-[#29AAE1] hover:bg-[#1E8CC0] text-white rounded-[4px] shadow-md flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                     </svg>
                 </button>
                 <div x-show="open" x-cloak @click.away="open = false" x-transition
-                    class="absolute right-0 top-full mt-1.5 bg-white border border-gray-200 rounded-xl shadow-xl p-3 w-56 z-[1100]">
+                    class="absolute right-0 top-full mt-1.5 bg-white border border-gray-200 rounded-[4px] shadow-xl p-3 w-56 z-[1100]">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Basemap (Latar Peta)</p>
                     <div class="space-y-1 mb-3">
                         <button @click="setBasemap('osm'); open = false" type="button"
-                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[4px] text-xs transition-colors"
                             :class="activeBasemap === 'osm' ? 'bg-[#29AAE1]/15 text-[#1E8CC0] font-semibold' : 'text-gray-700 hover:bg-gray-50'">
                             <span>Peta Jalan (Standar)</span>
                             <span x-show="activeBasemap === 'osm'" class="w-2 h-2 rounded-full bg-[#29AAE1]"></span>
                         </button>
                         <button @click="setBasemap('satellite'); open = false" type="button"
-                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[4px] text-xs transition-colors"
                             :class="activeBasemap === 'satellite' ? 'bg-[#29AAE1]/15 text-[#1E8CC0] font-semibold' : 'text-gray-700 hover:bg-gray-50'">
                             <span>Citra Satelit</span>
                             <span x-show="activeBasemap === 'satellite'" class="w-2 h-2 rounded-full bg-[#29AAE1]"></span>
                         </button>
                         <button @click="setBasemap('light'); open = false" type="button"
-                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors"
+                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[4px] text-xs transition-colors"
                             :class="activeBasemap === 'light' ? 'bg-[#29AAE1]/15 text-[#1E8CC0] font-semibold' : 'text-gray-700 hover:bg-gray-50'">
                             <span>Peta Polos Terang</span>
                             <span x-show="activeBasemap === 'light'" class="w-2 h-2 rounded-full bg-[#29AAE1]"></span>
@@ -446,7 +446,7 @@
 
             <!-- Collapsible Legend Panel (Left Side — Exact Original Colors Preserved) -->
             <div x-show="showLegend" x-cloak x-transition
-                class="no-print absolute left-14 top-16 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl shadow-lg p-3.5 z-[999] w-48 max-h-[calc(100%-175px)] overflow-y-auto">
+                class="no-print absolute left-14 top-16 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-[4px] shadow-lg p-3.5 z-[999] w-48 max-h-[calc(100%-175px)] overflow-y-auto">
                 <div class="flex items-center justify-between mb-2.5">
                     <h4 class="font-bold text-gray-800 text-xs uppercase tracking-wide">Legend</h4>
                     <button @click="showLegend = false" type="button" class="text-gray-400 hover:text-gray-600">
@@ -540,7 +540,7 @@
 
                 <!-- Verification Result Card (Appears after clicking Cek & Zoom) -->
                 <div x-show="coordResult" x-cloak x-transition
-                    class="mb-2 bg-white border border-gray-200 rounded-xl shadow-xl p-3 text-xs">
+                    class="mb-2 bg-white border border-gray-200 rounded-[4px] shadow-xl p-3 text-xs">
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <div class="flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full shrink-0"
@@ -555,7 +555,7 @@
                     </div>
 
                     <!-- Region Check -->
-                    <div class="px-2.5 py-1.5 rounded-lg mb-2"
+                    <div class="px-2.5 py-1.5 rounded-[4px] mb-2"
                         :class="coordResult?.insideRegion ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-red-50 text-[#EB2027] border border-red-200'">
                         <span class="font-semibold" x-text="coordResult?.insideRegion ? 'Wilayah: ' : 'Peringatan: '"></span>
                         <span x-text="coordResult?.areaLabel"></span>
@@ -567,7 +567,7 @@
 
                         <!-- Nearby PJU list -->
                         <template x-if="coordResult?.nearby && coordResult.nearby.length > 0">
-                            <div class="bg-gray-50 border border-gray-200 rounded-lg p-2 space-y-1 max-h-28 overflow-y-auto">
+                            <div class="bg-gray-50 border border-gray-200 rounded-[4px] p-2 space-y-1 max-h-28 overflow-y-auto">
                                 <p class="text-[10px] font-bold uppercase text-gray-400">PJU Terdekat (Radius 250 m)</p>
                                 <template x-for="n in coordResult.nearby" :key="n.id">
                                     <div class="flex items-center justify-between gap-2 text-[11px]">
@@ -586,7 +586,7 @@
 
                         <!-- If searched IDPEL exists elsewhere in DB -->
                         <template x-if="coordResult?.idpelInDb && coordResult.idpelInDb.length > 0">
-                            <div class="bg-amber-50 border border-amber-200 rounded-lg p-2 space-y-1">
+                            <div class="bg-amber-50 border border-amber-200 rounded-[4px] p-2 space-y-1">
                                 <p class="text-[10px] font-bold uppercase text-amber-700">Lokasi IDPEL di Database</p>
                                 <template x-for="dbItem in coordResult.idpelInDb.slice(0, 2)" :key="dbItem.id">
                                     <div class="flex items-center justify-between gap-2 text-[11px] text-amber-900">
@@ -608,7 +608,7 @@
                     <!-- Pin Button / Inline Note Form -->
                     <div x-show="!showPinForm" class="flex items-center gap-2">
                         <button @click="openPinForm()" type="button"
-                            class="flex-1 bg-[#29AAE1] hover:bg-[#1E8CC0] text-white font-semibold py-1.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5">
+                            class="flex-1 bg-[#29AAE1] hover:bg-[#1E8CC0] text-white font-semibold py-1.5 px-3 rounded-[4px] transition-colors flex items-center justify-center gap-1.5">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -621,14 +621,14 @@
                         <label class="block text-[11px] font-semibold text-gray-700">Deskripsi / Catatan Pin:</label>
                         <textarea x-model="pinNoteInput" rows="2"
                             placeholder="Contoh: IDPEL 53301 - Tidak sesuai dengan data Dishub"
-                            class="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg outline-none focus:border-[#29AAE1] resize-none"></textarea>
+                            class="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-[4px] outline-none focus:border-[#29AAE1] resize-none"></textarea>
                         <div class="flex items-center justify-end gap-1.5">
                             <button @click="showPinForm = false" type="button"
-                                class="px-2.5 py-1 text-xs text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                class="px-2.5 py-1 text-xs text-gray-600 border border-gray-200 rounded-[4px] hover:bg-gray-50">
                                 Batal
                             </button>
                             <button @click="saveVerificationPin()" type="button"
-                                class="px-3 py-1 text-xs font-semibold bg-[#29AAE1] hover:bg-[#1E8CC0] text-white rounded-lg">
+                                class="px-3 py-1 text-xs font-semibold bg-[#29AAE1] hover:bg-[#1E8CC0] text-white rounded-[4px]">
                                 Simpan Pin
                             </button>
                         </div>
@@ -636,19 +636,19 @@
                 </div>
 
                 <!-- Compact Lat / Lng / IDPEL Input Row -->
-                <div class="bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl shadow-md p-2">
+                <div class="bg-white/95 backdrop-blur-sm border border-gray-200 rounded-[4px] shadow-md p-2">
                     <div class="flex items-center gap-1.5">
                         <input type="text" x-model="coordLat" @keyup.enter="checkCoordinate()"
                             placeholder="Latitude (-6.73...)"
-                            class="w-[106px] px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-[#29AAE1] focus:bg-white font-mono">
+                            class="w-[106px] px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-[4px] outline-none focus:border-[#29AAE1] focus:bg-white font-mono">
                         <input type="text" x-model="coordLng" @keyup.enter="checkCoordinate()"
                             placeholder="Longitude (108.55...)"
-                            class="w-[110px] px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-[#29AAE1] focus:bg-white font-mono">
+                            class="w-[110px] px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-[4px] outline-none focus:border-[#29AAE1] focus:bg-white font-mono">
                         <input type="text" x-model="coordIdpel" @keyup.enter="checkCoordinate()"
                             placeholder="IDPEL (opsional)"
-                            class="flex-1 min-w-0 px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-[#29AAE1] focus:bg-white">
+                            class="flex-1 min-w-0 px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-[4px] outline-none focus:border-[#29AAE1] focus:bg-white">
                         <button @click="checkCoordinate()" :disabled="isCheckingCoord" type="button"
-                            class="px-2.5 py-1.5 bg-[#29AAE1] hover:bg-[#1E8CC0] disabled:opacity-60 text-white text-xs font-semibold rounded-lg shrink-0 transition-colors">
+                            class="px-2.5 py-1.5 bg-[#29AAE1] hover:bg-[#1E8CC0] disabled:opacity-60 text-white text-xs font-semibold rounded-[4px] shrink-0 transition-colors">
                             <span x-text="isCheckingCoord ? '...' : 'Cek'"></span>
                         </button>
                     </div>
@@ -657,7 +657,7 @@
 
             <!-- Bottom-Right Synchronized MiniMap Inset (SIMANTAB-inspired) -->
             <div x-show="showMiniMap" x-cloak
-                class="no-print absolute bottom-6 right-3 z-[999] bg-white border-2 border-white rounded-lg shadow-lg overflow-hidden transition-all"
+                class="no-print absolute bottom-6 right-3 z-[999] bg-white border-2 border-white rounded-[4px] shadow-lg overflow-hidden transition-all"
                 :class="miniMapCollapsed ? 'w-8 h-8' : 'w-[172px] h-[122px]'">
                 <div id="sipju-minimap" class="w-full h-full" x-show="!miniMapCollapsed"></div>
                 <button @click="miniMapCollapsed = !miniMapCollapsed; if(!miniMapCollapsed) $nextTick(() => invalidateMiniMap())"
@@ -685,7 +685,7 @@
                         View <span x-text="selectedPoint?.idpel || '...'"></span>
                     </span>
                     <span x-show="selectedPoint?.is_idpel_main"
-                        class="px-2 py-0.5 bg-green-100 text-green-800 text-[11px] font-bold rounded-full flex items-center gap-1 shrink-0">
+                        class="px-2 py-0.5 bg-green-100 text-green-800 text-[11px] font-bold rounded-[4px] flex items-center gap-1 shrink-0">
                         <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -695,7 +695,7 @@
                     </span>
                 </div>
                 <button @click="closeDetail()" type="button"
-                    class="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-[#EB2027] hover:bg-red-50 transition-colors">
+                    class="w-7 h-7 rounded-[4px] flex items-center justify-center text-gray-400 hover:text-[#EB2027] hover:bg-red-50 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -826,7 +826,7 @@
                         <div class="mt-4 pt-3 border-t border-gray-100 space-y-2 relative z-10">
                             <a :href="'https://www.google.com/maps/place/' + selectedPoint?.koordinat_x + ',' + selectedPoint?.koordinat_y + '/@' + selectedPoint?.koordinat_x + ',' + selectedPoint?.koordinat_y + ',18z'"
                                 target="_blank" rel="noopener noreferrer"
-                                class="flex items-center justify-center gap-2 w-full bg-[#29AAE1] hover:bg-[#1E8CC0] text-white text-xs font-semibold py-2.5 px-4 rounded-lg transition-colors">
+                                class="flex items-center justify-center gap-2 w-full bg-[#29AAE1] hover:bg-[#1E8CC0] text-white text-xs font-semibold py-2.5 px-4 rounded-[4px] transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -836,7 +836,7 @@
                                 <span>View in Google Maps</span>
                             </a>
                             <button @click="prefillCoordCheckFromSelected()" type="button"
-                                class="flex items-center justify-center gap-1.5 w-full bg-white hover:bg-[#29AAE1]/10 text-[#1E8CC0] border border-[#29AAE1] text-xs font-semibold py-2 px-4 rounded-lg transition-colors">
+                                class="flex items-center justify-center gap-1.5 w-full bg-white hover:bg-[#29AAE1]/10 text-[#1E8CC0] border border-[#29AAE1] text-xs font-semibold py-2 px-4 rounded-[4px] transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M12 4v16m8-8H4" />
@@ -2116,7 +2116,7 @@
                                     <div style="font-size:11px;color:#6B7280;margin-bottom:4px;">${this.escapeHtml(pin.areaLabel)}</div>
                                     <div style="font-size:10px;font-family:monospace;color:#9CA3AF;margin-bottom:8px;">${pin.lat.toFixed(6)}, ${pin.lng.toFixed(6)}</div>
                                     <a href="https://www.google.com/maps?q=${pin.lat},${pin.lng}" target="_blank" rel="noopener noreferrer"
-                                        style="display:inline-block;background:#29AAE1;color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;text-decoration:none;">
+                                        style="display:inline-block;background:#29AAE1;color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;text-decoration:none;">
                                         Buka di Google Maps
                                     </a>
                                 </div>
@@ -2355,7 +2355,7 @@
 
             /* Clean GIS Area Hover Tooltip */
             .leaflet-tooltip {
-                border-radius: 8px !important;
+                border-radius: 4px !important;
                 border: 1px solid #E5E7EB !important;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
                 padding: 5px 9px !important;
