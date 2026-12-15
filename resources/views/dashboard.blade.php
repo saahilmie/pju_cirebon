@@ -331,11 +331,11 @@
                                         <p class="text-sm font-medium text-gray-800 truncate">{{ $admin->name }}</p>
                                         @if($admin->role === 'super_admin')
                                             <span
-                                                class="px-2 py-0.5 bg-[#29AAE1] text-white text-[10px] font-medium rounded-full uppercase">Super
+                                                class="px-2 py-0.5 bg-[#29AAE1] text-white text-[10px] font-medium rounded-[4px] uppercase">Super
                                                 Admin</span>
                                         @else
                                             <span
-                                                class="px-2 py-0.5 bg-gray-200 text-gray-600 text-[10px] font-medium rounded-full uppercase">Admin</span>
+                                                class="px-2 py-0.5 bg-gray-200 text-gray-600 text-[10px] font-medium rounded-[4px] uppercase">Admin</span>
                                         @endif
                                     </div>
                                     <p class="text-xs text-[#29AAE1] truncate">{{ $admin->email }}</p>

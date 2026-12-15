@@ -19,17 +19,17 @@
         <div class="bg-white rounded-xl shadow-sm p-4 mb-6" style="border: 1px solid #C8BFBF;">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <button @click="selectAll()" class="px-5 py-2 rounded-full text-sm font-medium transition-all"
+                    <button @click="selectAll()" class="px-5 py-2 rounded-[4px] text-sm font-medium transition-all"
                         :class="isAllSelected ? 'bg-[#29AAE1] text-white' : 'bg-gray-100 text-gray-700'">All</button>
 
                     <!-- Regional Filter -->
                     <div class="relative">
                         <button @click="toggleDropdown('regional')"
-                            class="px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"
+                            class="px-4 py-2 rounded-[4px] text-sm font-medium flex items-center gap-2"
                             :class="selectedRegionals.length > 0 ? 'bg-[#29AAE1] text-white' : 'bg-gray-100 text-gray-700'">
                             Regional
                             <span x-show="selectedRegionals.length > 0"
-                                class="bg-white text-[#29AAE1] text-xs font-bold px-1.5 rounded-full"
+                                class="bg-white text-[#29AAE1] text-xs font-bold px-1.5 rounded-[4px]"
                                 x-text="selectedRegionals.length"></span>
                             <template x-if="selectedRegionals.length > 0">
                                 <span @click.stop="clearFilter('regional')" class="ml-1 cursor-pointer">&times;</span>
@@ -77,11 +77,11 @@
                     <!-- Status Filter -->
                     <div class="relative">
                         <button @click="toggleDropdown('status')"
-                            class="px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"
+                            class="px-4 py-2 rounded-[4px] text-sm font-medium flex items-center gap-2"
                             :class="selectedStatuses.length > 0 ? 'bg-[#29AAE1] text-white' : 'bg-gray-100 text-gray-700'">
                             Status
                             <span x-show="selectedStatuses.length > 0"
-                                class="bg-white text-[#29AAE1] text-xs font-bold px-1.5 rounded-full"
+                                class="bg-white text-[#29AAE1] text-xs font-bold px-1.5 rounded-[4px]"
                                 x-text="selectedStatuses.length"></span>
                             <template x-if="selectedStatuses.length > 0">
                                 <span @click.stop="clearFilter('status')" class="ml-1 cursor-pointer">&times;</span>
@@ -129,11 +129,11 @@
                     <!-- IDPEL Filter -->
                     <div class="relative">
                         <button @click="toggleDropdown('idpel')"
-                            class="px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"
+                            class="px-4 py-2 rounded-[4px] text-sm font-medium flex items-center gap-2"
                             :class="selectedIdpels.length > 0 ? 'bg-[#29AAE1] text-white' : 'bg-gray-100 text-gray-700'">
                             IDPEL
                             <span x-show="selectedIdpels.length > 0"
-                                class="bg-white text-[#29AAE1] text-xs font-bold px-1.5 rounded-full"
+                                class="bg-white text-[#29AAE1] text-xs font-bold px-1.5 rounded-[4px]"
                                 x-text="selectedIdpels.length"></span>
                             <template x-if="selectedIdpels.length > 0">
                                 <span @click.stop="clearFilter('idpel')" class="ml-1 cursor-pointer">&times;</span>
@@ -325,7 +325,7 @@
 
             <!-- Floating Bulk Action Bar -->
             <div x-show="selectedIds.length > 0" x-cloak x-transition
-                class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-white rounded-full shadow-2xl px-6 py-3 z-[100] flex items-center gap-4"
+                class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-white rounded-[4px] shadow-2xl px-6 py-3 z-[100] flex items-center gap-4"
                 style="border: 1px solid #C8BFBF;">
                 <span class="font-bold text-[#29AAE1]" x-text="selectedIds.length + ' selected'"></span>
                 <div class="h-6 w-px bg-gray-300"></div>
@@ -337,7 +337,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg> Delete
                     </button>
                 @endif
-                <button @click="selectedIds = []" class="ml-2 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100" title="Clear selection">
+                <button @click="selectedIds = []" class="ml-2 text-gray-400 hover:text-gray-600 p-1 rounded-[4px] hover:bg-gray-100" title="Clear selection">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
@@ -770,7 +770,7 @@
                     <div class="flex items-center gap-3">
                         <h3 class="text-xl font-bold text-gray-800">View PJU Data</h3>
                         <span x-show="viewingItem?.is_idpel_main"
-                            class="px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full flex items-center gap-1">
+                            class="px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-[4px] flex items-center gap-1">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
                                     d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -820,9 +820,9 @@
                                 <p class="text-gray-800">
                                     <span class="font-bold text-lg" x-text="viewingItem?.jumlah_lampu || '-'"></span>
                                     <span x-show="viewingItem?.jumlah_lampu_source === 'estimated'"
-                                        class="ml-1 px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-[10px]">Estimasi</span>
+                                        class="ml-1 px-2 py-0.5 bg-blue-100 text-blue-700 rounded-[4px] text-[10px]">Estimasi</span>
                                     <span x-show="viewingItem?.jumlah_lampu_source === 'manual'"
-                                        class="ml-1 px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px]">Manual</span>
+                                        class="ml-1 px-2 py-0.5 bg-green-100 text-green-700 rounded-[4px] text-[10px]">Manual</span>
                                 </p>
                             </div>
                             <div>
@@ -864,14 +864,14 @@
                                 <span class="text-xs font-medium text-gray-500 uppercase">KDAM</span>
                                 <p class="text-gray-800">
                                     <span x-show="viewingItem?.kdam === 'M'"
-                                        class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">M
+                                        class="px-2 py-1 bg-green-100 text-green-700 rounded-[4px] text-xs">M
                                         (Meterisasi)</span>
                                     <span x-show="viewingItem?.kdam === 'A'"
-                                        class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">A
+                                        class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-[4px] text-xs">A
                                         (Abonemen)</span>
                                     <span
                                         x-show="!viewingItem?.kdam || (viewingItem?.kdam !== 'M' && viewingItem?.kdam !== 'A')"
-                                        class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs">Unclear</span>
+                                        class="px-2 py-1 bg-red-100 text-red-700 rounded-[4px] text-xs">Unclear</span>
                                 </p>
                             </div>
                             <div>

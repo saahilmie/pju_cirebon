@@ -121,7 +121,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-lg font-bold text-gray-800">IDPEL Analysis (Potential Anomalies)</h3>
                     <span x-show="idpelData.total_anomalies > 0"
-                        class="px-3 py-1 text-sm font-medium text-white bg-[#EB2027] rounded-full"
+                        class="px-3 py-1 text-sm font-medium text-white bg-[#EB2027] rounded-[4px]"
                         x-text="idpelData.total_anomalies + ' Anomalies'"></span>
                 </div>
                 <p class="text-sm text-gray-500 mb-3">IDPEL with &gt;3 PJU. <span class="text-[#EB2027]">Red</span> =

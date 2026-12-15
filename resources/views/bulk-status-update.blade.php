@@ -192,11 +192,11 @@
             </div>
 
             <div class="p-5 space-y-4">
-                <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                <ol class="list-decimal list-inside text-xs text-gray-700 space-y-1">
                     <li>File wajib memiliki kolom bernama <strong class="text-[#1E8CC0]">IDPEL</strong> dan kolom bernama <strong class="text-[#1E8CC0]">KDAM</strong> (atau Status).</li>
                     <li>Nilai KDAM berisi huruf <strong class="text-gray-900">M</strong> (Meterisasi) atau <strong class="text-gray-900">A</strong> (Abonemen).</li>
                     <li>Kolom lain seperti Nama, Alamat, Gardu, dll. akan diabaikan secara aman oleh sistem.</li>
-                </ul>
+                </ol>
 
                 <div class="overflow-x-auto">
                     <table class="text-xs border border-gray-200 rounded-[4px] w-full">

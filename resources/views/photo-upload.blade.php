@@ -298,11 +298,11 @@
                 <!-- Catatan Penting (Basic warm yellow-orange, zero neon) -->
                 <div class="px-4 py-3 bg-[#FEF7E0] border border-[#E5B84B] border-l-4 border-l-[#D98218] rounded-[4px] text-xs">
                     <p class="font-bold text-[#7A4F01] mb-1">Catatan Penting</p>
-                    <ul class="list-disc list-inside space-y-1 text-[#7A4F01]">
+                    <ol class="list-decimal list-inside space-y-1 text-[#7A4F01]">
                         <li>Jangan gunakan spasi pada nama file foto (gunakan garis bawah <code class="bg-white/80 px-1 rounded-[3px] border border-[#E5B84B]">_</code> jika ingin menambah keterangan).</li>
                         <li>Format file foto yang didukung: <strong>JPG, JPEG, PNG</strong> (maksimum 20MB per file foto).</li>
                         <li>Anda dapat mengunggah puluhan hingga ratusan foto sekaligus dalam satu kali proses upload.</li>
-                    </ul>
+                    </ol>
                 </div>
             </div>
         </div>
