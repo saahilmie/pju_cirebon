@@ -74,7 +74,7 @@ Route::get('/pju-markers-lite', function (Request $request) {
     $search = trim((string) $request->get('search', ''));
     $daya = $request->get('daya');
 
-    $cacheKey = 'pju_markers_lite:' . md5(json_encode([
+    $cacheKey = 'pju_markers_lite_v2:' . md5(json_encode([
         $withPhoto, $region, $kecamatan, $desa, $status, $search, $daya
     ]));
 
@@ -116,9 +116,11 @@ Route::get('/pju-markers-lite', function (Request $request) {
             'kdam',
             'is_idpel_main',
             'update_color_marker',
-            'photo',
-            'idpel',
-        ])->orderBy('id', 'desc')->limit(30000)->get();
+        ])
+            ->orderByRaw("CASE WHEN kdam IN ('M', 'A') THEN 1 ELSE 2 END")
+            ->orderBy('id', 'desc')
+            ->limit(45000)
+            ->get();
 
         $points = [];
         $stats = ['total' => 0, 'M' => 0, 'A' => 0, 'U' => 0];
@@ -134,29 +136,34 @@ Route::get('/pju-markers-lite', function (Request $request) {
             $stats[$kdam]++;
 
             $colorCode = $r->update_color_marker === 'orange' ? 1 : ($r->update_color_marker === 'purple' ? 2 : 0);
-            $hasPhoto = (!empty($r->photo)) ? 1 : 0;
             $isMain = $r->is_idpel_main ? 1 : 0;
 
-            // Compact tuple: [id, lat, lng, kdam, isMain, colorCode, hasPhoto, idpel]
+            // Ultra-compact tuple: [id, lat, lng, kdam, isMain, colorCode]
             $points[] = [
                 (int) $r->id,
-                round($lat, 7),
-                round($lng, 7),
+                round($lat, 5),
+                round($lng, 5),
                 $kdam,
                 $isMain,
                 $colorCode,
-                $hasPhoto,
-                (string) ($r->idpel ?? ''),
             ];
         }
 
-        return [
+        return json_encode([
             'stats' => $stats,
             'points' => $points,
-        ];
+        ]);
     });
 
-    return response()->json($payload);
+    if (function_exists('gzencode') && str_contains((string) $request->header('Accept-Encoding', ''), 'gzip')) {
+        return response(gzencode($payload, 6), 200, [
+            'Content-Type' => 'application/json',
+            'Content-Encoding' => 'gzip',
+            'Vary' => 'Accept-Encoding',
+        ]);
+    }
+
+    return response($payload, 200, ['Content-Type' => 'application/json']);
 });
 
 // Lazy-load full PJU detail + related photos + connected IDPEL branch coordinates on click
@@ -555,8 +562,9 @@ Route::get('/pju-markers/search', function (Request $request) {
 
     $points = PjuData::whereNotNull('koordinat_x')
         ->whereNotNull('koordinat_y')
-        ->where('idpel', 'LIKE', "%{$search}%")
+        ->where('idpel', 'ILIKE', "%{$search}%")
         ->select([
+            'id',
             'idpel',
             'nama',
             'namapnj',

@@ -1495,8 +1495,8 @@
                         const self = this;
 
                         for (const pt of _sipjuMap.allPointsRaw) {
-                            // [id, lat, lng, kdam, isMain, colorCode, hasPhoto, idpel]
-                            const [id, lat, lng, kdam, isMain, colorCode, hasPhoto, idpel] = pt;
+                            // [id, lat, lng, kdam, isMain, colorCode]
+                            const [id, lat, lng, kdam, isMain, colorCode] = pt;
                             const iconKey = `${kdam}_${isMain}_${colorCode}`;
                             if (!iconCache[iconKey]) {
                                 iconCache[iconKey] = this.buildMarkerIcon(kdam, isMain, colorCode);
@@ -1504,7 +1504,6 @@
 
                             const m = L.marker([lat, lng], { icon: iconCache[iconKey] });
                             m._pjuId = id;
-                            m._pjuIdpel = idpel;
                             m.on('click', () => {
                                 self.openDetailById(id, lat, lng, false);
                             });
@@ -1624,29 +1623,16 @@
                             return;
                         }
 
-                        // Check in loaded points first
-                        const localHit = _sipjuMap.allPointsRaw.find(p => p[7] === q) ||
-                            _sipjuMap.allPointsRaw.find(p => p[7] && p[7].toLowerCase().includes(q.toLowerCase()));
-
-                        if (localHit) {
-                            this.openDetailById(localHit[0], localHit[1], localHit[2], true);
-                            return;
-                        }
-
-                        // Fallback to server search
                         try {
                             const res = await fetch(`/api/pju-markers/search?q=${encodeURIComponent(q)}`);
                             const data = await res.json();
                             if (data && data.length > 0) {
-                                const first = data[0];
-                                const lat = parseFloat(first.koordinat_x);
-                                const lng = parseFloat(first.koordinat_y);
+                                const exact = data.find(d => String(d.idpel).toLowerCase() === q.toLowerCase()) || data[0];
+                                const lat = parseFloat(exact.koordinat_x);
+                                const lng = parseFloat(exact.koordinat_y);
                                 if (!isNaN(lat) && !isNaN(lng)) {
-                                    // Look up full detail via nearest or reload with search filter
-                                    await this.reloadMarkers();
-                                    const afterHit = _sipjuMap.allPointsRaw[0];
-                                    if (afterHit) {
-                                        this.openDetailById(afterHit[0], afterHit[1], afterHit[2], true);
+                                    if (exact.id) {
+                                        this.openDetailById(exact.id, lat, lng, true);
                                     } else {
                                         _sipjuMap.map?.setView([lat, lng], 16);
                                     }
