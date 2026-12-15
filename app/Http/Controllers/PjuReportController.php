@@ -252,7 +252,7 @@ class PjuReportController extends Controller
 
     public function store(Request $request)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
 
         $request->validate([
@@ -285,7 +285,7 @@ class PjuReportController extends Controller
 
         // Broadcast event for real-time updates (don't let broadcast failures break the save)
         try {
-            event(new PjuDataUpdated('created', $pju->idpel, auth()->user()->name, $pju->id));
+            event(new PjuDataUpdated('created', $pju->idpel, $this->authUser()->name, $pju->id));
         } catch (\Exception $e) {
             \Log::warning('Broadcast failed for PJU create: ' . $e->getMessage());
         }
@@ -295,7 +295,7 @@ class PjuReportController extends Controller
 
     public function update(Request $request, $id)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
 
         $pju = PjuData::findOrFail($id);
@@ -333,7 +333,7 @@ class PjuReportController extends Controller
 
         // Broadcast event for real-time updates (don't let broadcast failures break the save)
         try {
-            event(new PjuDataUpdated('updated', $pju->idpel, auth()->user()->name, $pju->id));
+            event(new PjuDataUpdated('updated', $pju->idpel, $this->authUser()->name, $pju->id));
         } catch (\Exception $e) {
             \Log::warning('Broadcast failed for PJU update: ' . $e->getMessage());
         }
@@ -343,7 +343,7 @@ class PjuReportController extends Controller
 
     public function destroy($id)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
 
         $pju = PjuData::findOrFail($id);
@@ -357,7 +357,7 @@ class PjuReportController extends Controller
 
         // Broadcast event for real-time updates (don't let broadcast failures break the delete)
         try {
-            event(new PjuDataUpdated('deleted', $idpel, auth()->user()->name, $id));
+            event(new PjuDataUpdated('deleted', $idpel, $this->authUser()->name, $id));
         } catch (\Exception $e) {
             \Log::warning('Broadcast failed for PJU delete: ' . $e->getMessage());
         }
@@ -370,7 +370,7 @@ class PjuReportController extends Controller
      */
     public function updatePhoto(Request $request, $id)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
 
         $pju = PjuData::findOrFail($id);
@@ -391,7 +391,7 @@ class PjuReportController extends Controller
 
             // Broadcast event for real-time updates
             try {
-                event(new PjuDataUpdated('photo_uploaded', $pju->idpel, auth()->user()->name, $pju->id));
+                event(new PjuDataUpdated('photo_uploaded', $pju->idpel, $this->authUser()->name, $pju->id));
             } catch (\Exception $e) {
                 \Log::warning('Broadcast failed for PJU photo update: ' . $e->getMessage());
             }
@@ -408,7 +408,7 @@ class PjuReportController extends Controller
      */
     public function importCsv(Request $request)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
         set_time_limit(600); // 10 minutes for large files
 
@@ -699,7 +699,7 @@ class PjuReportController extends Controller
      */
     public function bulkUpdate(Request $request)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
         $request->validate([
             'ids' => 'required|array',
@@ -740,7 +740,7 @@ class PjuReportController extends Controller
 
         // Trigger real-time event for refresh
         try {
-            event(new PjuDataUpdated('bulk_updated', 'multiple', auth()->user()->name, 0));
+            event(new PjuDataUpdated('bulk_updated', 'multiple', $this->authUser()->name, 0));
         } catch (\Exception $e) {
             \Log::warning('Broadcast failed for PJU bulk update: ' . $e->getMessage());
         }
@@ -756,7 +756,7 @@ class PjuReportController extends Controller
      */
     public function bulkDelete(Request $request)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
         $request->validate([
             'ids' => 'required|array',
@@ -778,7 +778,7 @@ class PjuReportController extends Controller
         }
 
         try {
-            event(new PjuDataUpdated('bulk_deleted', 'multiple', auth()->user()->name, 0));
+            event(new PjuDataUpdated('bulk_deleted', 'multiple', $this->authUser()->name, 0));
         } catch (\Exception $e) {
             \Log::warning('Broadcast failed for PJU bulk delete: ' . $e->getMessage());
         }

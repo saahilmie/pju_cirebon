@@ -14,7 +14,7 @@ class PhotoUploadController extends Controller
      */
     public function index()
     {
-        if (!auth()->user()->isAdmin()) return abort(403, 'Unauthorized action. Employees are read-only.');
+        if (!$this->authUser()->isAdmin()) return abort(403, 'Unauthorized action. Employees are read-only.');
         return view('photo-upload');
     }
 
@@ -23,7 +23,7 @@ class PhotoUploadController extends Controller
      */
     public function analyze(Request $request)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
         $request->validate([
             'files' => 'required|array',
@@ -60,7 +60,7 @@ class PhotoUploadController extends Controller
      */
     public function process(Request $request)
     {
-        if (!auth()->user()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
+        if (!$this->authUser()->isAdmin()) return response()->json(['success' => false, 'message' => 'Unauthorized action. Employees are read-only.'], 403);
 
         $request->validate([
             'items' => 'required|array',
@@ -103,7 +103,7 @@ class PhotoUploadController extends Controller
                     $pju->photo = $newPath;
                     $pju->save();
 
-                    event(new PjuDataUpdated('photo_uploaded', $pju->idpel, auth()->user()->name, $pju->id));
+                    event(new PjuDataUpdated('photo_uploaded', $pju->idpel, $this->authUser()->name, $pju->id));
                     $processed++;
 
                 } elseif ($item['action'] === 'duplicate') {
@@ -132,7 +132,7 @@ class PhotoUploadController extends Controller
 
                     $newRecord->save();
 
-                    event(new PjuDataUpdated('created', $newRecord->idpel, auth()->user()->name, $newRecord->id));
+                    event(new PjuDataUpdated('created', $newRecord->idpel, $this->authUser()->name, $newRecord->id));
                     $duplicated++;
                 }
 
@@ -248,7 +248,7 @@ class PhotoUploadController extends Controller
      */
     public function bulkStatusIndex()
     {
-        if (!auth()->user()->isAdmin()) return abort(403, 'Unauthorized action.');
+        if (!$this->authUser()->isAdmin()) return abort(403, 'Unauthorized action.');
         return view('bulk-status-update');
     }
 
@@ -258,7 +258,7 @@ class PhotoUploadController extends Controller
      */
     public function bulkStatusAnalyze(Request $request)
     {
-        if (!auth()->user()->isAdmin()) {
+        if (!$this->authUser()->isAdmin()) {
             return response()->json(['success' => false, 'message' => 'Unauthorized action.'], 403);
         }
 
@@ -372,7 +372,7 @@ class PhotoUploadController extends Controller
      */
     public function bulkStatusProcess(Request $request)
     {
-        if (!auth()->user()->isAdmin()) {
+        if (!$this->authUser()->isAdmin()) {
             return response()->json(['success' => false, 'message' => 'Unauthorized action.'], 403);
         }
 
@@ -434,7 +434,7 @@ class PhotoUploadController extends Controller
 
             // Broadcast event
             try {
-                event(new PjuDataUpdated('bulk_status_updated', "Bulk: {$updated} records", auth()->user()->name, null));
+                event(new PjuDataUpdated('bulk_status_updated', "Bulk: {$updated} records", $this->authUser()->name, null));
             } catch (\Exception $e) {
                 \Log::warning('Broadcast failed for bulk status update: ' . $e->getMessage());
             }

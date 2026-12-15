@@ -10,7 +10,10 @@ class EnsureSuperAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || !$request->user()->isSuperAdmin()) {
+        /** @var \App\Models\User|null $user */
+        $user = $request->user();
+
+        if (!$user || !$user->isSuperAdmin()) {
             abort(403, 'Unauthorized action. Only Super Admin can manage users.');
         }
 
