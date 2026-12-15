@@ -1029,11 +1029,13 @@
                             }),
                             satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                                 attribution: 'Tiles &copy; Esri',
+                                maxNativeZoom: 18,
                                 maxZoom: 19,
                             }),
-                            light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                            light: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                attribution: '&copy; OpenStreetMap contributors',
                                 maxZoom: 19,
+                                className: 'sipju-light-tiles',
                             }),
                         };
                         _sipjuMap.activeTileLayer = _sipjuMap.baseLayers.osm.addTo(map);
@@ -2359,6 +2361,11 @@
                 padding: 5px 9px !important;
                 font-size: 11px !important;
                 line-height: 1.35 !important;
+            }
+
+            /* Clean Light Monochrome Basemap (100% free, no API key) */
+            .sipju-light-tiles {
+                filter: grayscale(100%) brightness(1.07) contrast(0.86) opacity(0.82);
             }
 
             /* Scale bar styling */
